@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShannonDmcDecoder.resonance_bsc_and_synchronizing_word",
+    "ShannonDmcDecoder.two_state_recurrence_closed_and_limit",
+    "ShannonDmcDecoder.unordered_pair_meeting_bound",
+    "ShannonDmcDecoder.shift_register_block_simulation",
+    "ShannonDmcDecoder.deterministic_decoding_rate_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Discrete Memoryless Channel Decoding Under Finite-State Decoder Memory: Resonators, Pair Coalescence, and Shift-Register Simulation"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of structural results for Discrete Memoryless Channel (DMC) decoding with finite-state time-invariant decoders (doi:10.5281/zenodo.25430047): (1) strict BSC resonator error improvement below 1/(alpha^(S-1)+1) and exact k-step synchronizing reset convergence; (2) closed-form solution and asymptotic limit p(1+p)/(2(1-p(1-p))) of the 2-state recurrence; (3) unordered-pair state-coalescence diameter <= C(|U|, 2); (4) initial-state-independent |Y|^n shift-register simulation of blocklength-n decoders; and (5) deterministic finite-alphabet block-decoding message-count and rate upper bounds.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ['cs.IT', 'math.PR']
+  msc2020: ['94A24', '94A40', '68Q45']
+
+sources:
+  - title: "Finite-Memory Hypothesis Testing and Discrete Memoryless Channel Decoding"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25430047"
+    type: "paper"
+    location: "Finite-State DMC Resonator Bounds, Synchronizing Words, Pair Coalescence C(S,2), and Shift-Register Capacity Recovery"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      Formalizes strict BSC finite-memory resonator improvement, synchronizing reset words,
+      exact two-state recurrence convergence, unordered-pair meeting diameter C(S, 2),
+      shift-register block simulation, and deterministic message-count rate bounds.
+  - title: "A Mathematical Theory of Communication"
+    authors:
+      - "Claude E. Shannon"
+    id: "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+    type: "paper"
+    location: "Bell System Technical Journal, 27:379-423, 1948"
+    relationship: "background"
+    note: "Foundational discrete memoryless channel (DMC) coding model."
+    author_endorsement: "not-contacted" 
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000016&version=1"
+    relationship: "other"
+    note: "Companion formalization of passive finite-memory binary hypothesis testing." 
+
+status:
+  scope: >-
+    Unconditionally proves all five advertised theorems in Challenge.lean (along with monotone supremum recovery C(S) -> C as S -> infinity and small-noise power-separation sharpness lemmas in ShannonDmcDecoder/Core.lean) using zero sorry and only standard Lean axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Adversarial multi-model mathematical proof synthesis, automated rational/exact
+        counterexample falsification suite, quantifier court auditing, and complete
+        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
+        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Linux 12-thread verification node + local Windows workstation"
+      prompting_notes: >-
+        Independent cross-architecture rounds audited candidate theorems against exact
+        counterexamples before pinning statement quantifiers and synthesizing complete
+        sorry-free Lean 4 proofs.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    none
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed prior to submission under the author's direction: audited every
+    definition and theorem signature in Challenge.lean for non-vacuity and exact
+    quantifier alignment against the cited mathematical sources, verified absence of
+    sorry, native_decide, or custom axioms across all proof modules, and checked
+    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+
+alignment:
+  namespace: "ShannonDmcDecoder"
+  statements:
+    - source: "Strict BSC resonator bound and k-step synchronizing reset word"
+      lean: "ShannonDmcDecoder.resonance_bsc_and_synchronizing_word"
+      module: "Solution"
+      status: "proved"
+      note: "Proves resonance S (alpha p) < 1/(alpha^(S-1)+1) and resetIter k k u = 0."
+    - source: "Exact 2-state finite-memory recurrence closed form and limit"
+      lean: "ShannonDmcDecoder.two_state_recurrence_closed_and_limit"
+      module: "Solution"
+      status: "proved"
+      note: "Proves twoRec p m = twoClosed p m and convergence to p(1+p)/(2(1-p(1-p)))."
+    - source: "Unordered-pair state-coalescence diameter C(|U|, 2)"
+      lean: "ShannonDmcDecoder.unordered_pair_meeting_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves reachable pairs coalesce within Nat.choose |U| 2 steps."
+    - source: "Exact |Y|^n shift-register block-decoder simulation"
+      lean: "ShannonDmcDecoder.shift_register_block_simulation"
+      module: "Solution"
+      status: "proved"
+      note: "Proves D(registerRun u w n) = D(w) with state cardinality |Y|^n."
+    - source: "Deterministic decoding message-count and rate bound"
+      lean: "ShannonDmcDecoder.deterministic_decoding_rate_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves M(1-epsilon) <= |Z| and rate <= (log |Z| - log(1-epsilon))/log 2."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

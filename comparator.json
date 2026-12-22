@@ -2,11 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ShannonDmcDecoder.resonance_bsc_and_synchronizing_word",
-    "ShannonDmcDecoder.two_state_recurrence_closed_and_limit",
-    "ShannonDmcDecoder.unordered_pair_meeting_bound",
-    "ShannonDmcDecoder.shift_register_block_simulation",
-    "ShannonDmcDecoder.deterministic_decoding_rate_bound"
+    "ShannonDmcDecoder.time_invariant_two_state_bsc_resonator_exact_error",
+    "ShannonDmcDecoder.finite_state_dmc_coalescence_error_floor_and_zero_rate",
+    "ShannonDmcDecoder.growing_memory_simulation_rate_converse_and_capacity_recovery"
   ],
   "definition_names": [],
   "permitted_axioms": [

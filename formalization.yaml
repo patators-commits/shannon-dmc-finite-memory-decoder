@@ -2,9 +2,9 @@
 version: "v0.4"
 
 project:
-  name: "Discrete Memoryless Channel Decoding Under Finite-State Decoder Memory: Resonators, Pair Coalescence, and Shift-Register Simulation"
+  name: "Discrete Memoryless Channel Decoding Under Finite-State Decoder Memory: Operational BSC Resonators, Coalescence Zero-Rate Floors, and Capacity Recovery"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of structural results for Discrete Memoryless Channel (DMC) decoding with finite-state time-invariant decoders (doi:10.5281/zenodo.25430047): (1) strict BSC resonator error improvement below 1/(alpha^(S-1)+1) and exact k-step synchronizing reset convergence; (2) closed-form solution and asymptotic limit p(1+p)/(2(1-p(1-p))) of the 2-state recurrence; (3) unordered-pair state-coalescence diameter <= C(|U|, 2); (4) initial-state-independent |Y|^n shift-register simulation of blocklength-n decoders; and (5) deterministic finite-alphabet block-decoding message-count and rate upper bounds.
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of operational Discrete Memoryless Channel (DMC) decoding with time-invariant finite-state machines (FSMDecoder Y S M, doi:10.5281/zenodo.25430047): (1) exact operational average decoding error probability codeAvgError = twoRec p m = twoClosed p m of an explicit 2-state time-invariant reflection resonator on BSC(p)^(2m), converging monotonically to twoLimit p = resonance 2 (alpha p) < 1/(alpha p + 1) = p (strictly beating the 1-shot Hellman-Cover benchmark for all m >= 2), plus S-state resonator bounds and k-step synchronizing reset convergence; (2) unconditional all-blocklength decoding error floor p^C(S, 2) / 2 <= codeAvgError W c D and zero-rate collapse (M = 1, rate M n = 0 whenever epsilon < p^C(S, 2) / 2) for every pair-coalescing S-state decoder on every p-positive DMC W; and (3) initial-state-independent |Y|^n-state shiftRegisterFSM block-decoder simulation with identical DMC error probability, deterministic rate converse, monotone finite-memory capacity recovery C(S) -> C as S -> infinity, and small-noise exponent sharpness.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -21,14 +21,15 @@ sources:
       - "Aleksei Voskresenskii"
     id: "https://doi.org/10.5281/zenodo.25430047"
     type: "paper"
-    location: "Finite-State DMC Resonator Bounds, Synchronizing Words, Pair Coalescence C(S,2), and Shift-Register Capacity Recovery"
+    location: "Operational 2-State BSC Resonator Decoder, Coalescence Error Floor p^C(S,2)/2, Zero-Rate Collapse, and Shift-Register Capacity Recovery"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
-      Formalizes strict BSC finite-memory resonator improvement, synchronizing reset words,
-      exact two-state recurrence convergence, unordered-pair meeting diameter C(S, 2),
-      shift-register block simulation, and deterministic message-count rate bounds.
+      Formalizes the exact operational BSC(p)^(2m) decoding error probability of the
+      2-state reflection resonator, the unconditional all-blocklength p^C(S, 2)/2 error
+      floor and zero-rate converse for pair-coalescing S-state DMC decoders, and
+      growing-memory shift-register simulation and capacity recovery.
   - title: "A Mathematical Theory of Communication"
     authors:
       - "Claude E. Shannon"
@@ -37,16 +38,26 @@ sources:
     location: "Bell System Technical Journal, 27:379-423, 1948"
     relationship: "background"
     note: "Foundational discrete memoryless channel (DMC) coding model."
-    author_endorsement: "not-contacted" 
+    author_endorsement: "not-contacted"
+  - title: "Learning with Finite Memory"
+    authors:
+      - "Martin E. Hellman"
+      - "Thomas M. Cover"
+    id: "https://doi.org/10.1214/aoms/1177696958"
+    type: "paper"
+    location: "Annals of Mathematical Statistics, 41(3):765-782, 1970"
+    relationship: "background"
+    note: "Establishes the passive i.i.d. finite-memory benchmark 1/(alpha^(S-1) + 1) strictly beaten here by coded DMC resonator decoding."
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000016&version=1"
     relationship: "other"
-    note: "Companion formalization of passive finite-memory binary hypothesis testing." 
+    note: "Companion formalization of passive finite-memory binary hypothesis testing."
 
 status:
   scope: >-
-    Unconditionally proves all five advertised theorems in Challenge.lean (along with monotone supremum recovery C(S) -> C as S -> infinity and small-noise power-separation sharpness lemmas in ShannonDmcDecoder/Core.lean) using zero sorry and only standard Lean axioms.
+    Unconditionally proves all three operational DMC finite-state decoding, coalescence error-floor, and capacity-recovery theorems in Challenge.lean using zero sorry and only standard Lean axioms.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -97,31 +108,21 @@ review:
 alignment:
   namespace: "ShannonDmcDecoder"
   statements:
-    - source: "Strict BSC resonator bound and k-step synchronizing reset word"
-      lean: "ShannonDmcDecoder.resonance_bsc_and_synchronizing_word"
+    - source: "Exact operational 2-state time-invariant BSC resonator error probability and breakthrough below p"
+      lean: "ShannonDmcDecoder.time_invariant_two_state_bsc_resonator_exact_error"
       module: "Solution"
       status: "proved"
-      note: "Proves resonance S (alpha p) < 1/(alpha^(S-1)+1) and resetIter k k u = 0."
-    - source: "Exact 2-state finite-memory recurrence closed form and limit"
-      lean: "ShannonDmcDecoder.two_state_recurrence_closed_and_limit"
+      note: "Proves codeAvgError (BSC p) (resonatorCode m) (twoStateResonator u0) = twoRec p m = twoClosed p m -> twoLimit p = resonance 2 (alpha p) < 1/(alpha p + 1) = p, general S-state resonator bounds, and synchronizing reset."
+    - source: "Unconditional p^C(S, 2)/2 DMC decoding error floor and all-blocklength zero-rate converse"
+      lean: "ShannonDmcDecoder.finite_state_dmc_coalescence_error_floor_and_zero_rate"
       module: "Solution"
       status: "proved"
-      note: "Proves twoRec p m = twoClosed p m and convergence to p(1+p)/(2(1-p(1-p)))."
-    - source: "Unordered-pair state-coalescence diameter C(|U|, 2)"
-      lean: "ShannonDmcDecoder.unordered_pair_meeting_bound"
+      note: "Proves unordered-pair meeting diameter <= C(|U|, 2), p^C(S, 2)/2 <= codeAvgError W c D for all n and M >= 2 on p-positive DMCs, and M = 1 / rate = 0 below p^C(S, 2)/2."
+    - source: "Operational |Y|^n shift-register FSM simulation, deterministic rate converse, and capacity recovery"
+      lean: "ShannonDmcDecoder.growing_memory_simulation_rate_converse_and_capacity_recovery"
       module: "Solution"
       status: "proved"
-      note: "Proves reachable pairs coalesce within Nat.choose |U| 2 steps."
-    - source: "Exact |Y|^n shift-register block-decoder simulation"
-      lean: "ShannonDmcDecoder.shift_register_block_simulation"
-      module: "Solution"
-      status: "proved"
-      note: "Proves D(registerRun u w n) = D(w) with state cardinality |Y|^n."
-    - source: "Deterministic decoding message-count and rate bound"
-      lean: "ShannonDmcDecoder.deterministic_decoding_rate_bound"
-      module: "Solution"
-      status: "proved"
-      note: "Proves M(1-epsilon) <= |Z| and rate <= (log |Z| - log(1-epsilon))/log 2."
+      note: "Proves codeAvgError(shiftRegisterFSM) = blockAvgError, M(1 - epsilon) <= |Y|^n rate bound, monotone convergence C(S) -> C as S -> infinity, and small-noise power-separation sharpness."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

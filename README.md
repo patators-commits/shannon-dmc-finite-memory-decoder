@@ -1,9 +1,9 @@
-# Discrete Memoryless Channel Decoding Under Finite-State Decoder Memory
+# Discrete Memoryless Channel Decoding Under Finite-State Decoder Memory: Operational BSC Resonators, Coalescence Zero-Rate Floors, and Capacity Recovery
 
 [![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization of BSC resonator improvements, synchronizing reset words, exact 2-state recurrence limits, `C(|U|, 2)` unordered-pair coalescence bounds, and `|Y|^n` shift-register block-decoder simulation ([`10.5281/zenodo.25430047`](https://doi.org/10.5281/zenodo.25430047)).
+Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization of operational Discrete Memoryless Channel (`DMC`) decoding with time-invariant finite-state machines (`FSMDecoder Y S M`), proving exact operational `BSC(p)` decoding error dynamics of 2-state reflection resonators, the unconditional all-blocklength `p^{C(S, 2)} / 2` error floor and zero-rate converse for pair-coalescing `S`-state decoders, and `|Y|^n` shift-register capacity recovery ([`10.5281/zenodo.25430047`](https://doi.org/10.5281/zenodo.25430047)).
 
 - **Author:** Aleksei Voskresenskii ([ORCID `0009-0001-8385-9704`](https://orcid.org/0009-0001-8385-9704))
 - **Companion Preprint:** [`10.5281/zenodo.25430047`](https://doi.org/10.5281/zenodo.25430047)
@@ -16,23 +16,9 @@ Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization of BSC resonator i
 
 ## Advertised Theorems (`Challenge.lean` / `Solution.lean`)
 
-1. **`ShannonDmcDecoder.resonance_bsc_and_synchronizing_word`** — strict BSC resonator bound and `k`-step synchronizing word.
-2. **`ShannonDmcDecoder.two_state_recurrence_closed_and_limit`** — closed form and limit `p(1+p)/(2(1-p(1-p)))` of the 2-state decoder.
-3. **`ShannonDmcDecoder.unordered_pair_meeting_bound`** — state-pair coalescence within `C(|U|, 2)` steps.
-4. **`ShannonDmcDecoder.shift_register_block_simulation`** — initial-state-free `|Y|^n` shift-register simulation of length-`n` block decoders.
-5. **`ShannonDmcDecoder.deterministic_decoding_rate_bound`** — deterministic message-count and rate upper bounds.
-
----
-
-## Repository Structure
-
-- `Challenge.lean` — standalone human-auditable statement surface importing only `Mathlib`.
-- `Solution.lean` — exports all proved theorems matching `Challenge.lean` and `comparator.json`.
-- `ShannonDmcDecoder/Defs.lean` — shared transparent definitions matching `Challenge.lean` definitionally.
-- `ShannonDmcDecoder/Core.lean` — complete machine-checked proof development (`0 sorry`, `0 native_decide`).
-- `ShannonDmcDecoder.lean` — top-level bridge connecting `ShannonDmcDecoder/Core.lean` to the `Challenge.lean` surface.
-- `comparator.json` — `lake comparator` verification contract.
-- `formalization.yaml` — Palomar `v0.4` formalization metadata.
+1. **`ShannonDmcDecoder.time_invariant_two_state_bsc_resonator_exact_error`** — exact operational `BSC(p)^(2m)` average decoding error probability `codeAvgError = twoRec p m = twoClosed p m → twoLimit p = resonance 2 (alpha p) < 1 / (alpha p + 1) = p` of `twoStateResonator u₀` on `resonatorCode m`, general `S`-state resonator improvement, and `k`-step synchronizing reset convergence.
+2. **`ShannonDmcDecoder.finite_state_dmc_coalescence_error_floor_and_zero_rate`** — unordered-pair coalescence diameter `C(|U|, 2)`, unconditional all-blocklength decoding error floor `p^{C(S, 2)} / 2 ≤ codeAvgError W c D` for `M ≥ 2` on `p`-positive DMCs, and Shannon zero-rate collapse (`M = 1`, `rate M n = 0`) whenever `ε < p^{C(S, 2)} / 2`.
+3. **`ShannonDmcDecoder.growing_memory_simulation_rate_converse_and_capacity_recovery`** — initial-state-independent `|Y|^n`-state `shiftRegisterFSM` simulation (`codeAvgError = blockAvgError`), deterministic decoding rate upper bound, monotone recovery `C(S) → C` as `S → ∞`, and small-noise exponent sharpness.
 
 ---
 
@@ -45,5 +31,3 @@ lake build
 ruby scripts/validate-formalization.rb
 ./scripts/verify-comparator.sh
 ```
-
-Submissions to Palomar use [https://submit.palomar-registry.org/](https://submit.palomar-registry.org/).

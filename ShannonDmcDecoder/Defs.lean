@@ -71,7 +71,9 @@ def resetIter (k : ℕ) : ℕ → ℕ → ℕ
 
 def twoStateResonator (u₀ : Fin 2) : FSMDecoder Bool 2 2 where
   initial := u₀
-  step := fun u b => ⟨reflect 1 b u.val, by cases b <;> dsimp [reflect] <;> omega⟩
+  step := fun u b =>
+    ⟨reflect 1 b u.val,
+      Nat.lt_succ_of_le (Bool.rec ((Nat.sub_le 0 u.val).trans (Nat.zero_le 1)) (Nat.sub_le 1 u.val) b)⟩
   output := fun u => u
 
 def resonatorCode (m : ℕ) : Fin 2 → Fin (2 * m) → Bool :=

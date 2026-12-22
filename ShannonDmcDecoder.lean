@@ -230,7 +230,7 @@ private lemma resonator_avgError_eq_twoClosed (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p
 
 theorem time_invariant_two_state_bsc_resonator_exact_error
     (p : ℝ) (hp : 0 < p) (hh : p < 1 / 2) (u₀ : Fin 2) :
-    let W := BSC p hp.le (by linarith)
+    let W := BSC p hp.le (le_trans hh.le (div_le_self zero_le_one one_le_two))
     (∀ (m : ℕ) (x : Fin (2 * m) → Bool), ∑ y : Fin (2 * m) → Bool, dmcWordProb W x y = 1) ∧
     (∀ m : ℕ,
       codeAvgError W (resonatorCode m) (twoStateResonator u₀) = twoRec p m ∧
@@ -245,7 +245,7 @@ theorem time_invariant_two_state_bsc_resonator_exact_error
     (∀ S : ℕ, 2 ≤ S → resonance S (alpha p) < 1 / ((alpha p) ^ (S - 1) + 1)) ∧
     (∀ k u : ℕ, u ≤ k → resetIter k k u = 0) := by
   dsimp only
-  let W := BSC p hp.le (by linarith)
+  let W := BSC p hp.le (le_trans hh.le (div_le_self zero_le_one one_le_two))
   have hrec_closed : ∀ m : ℕ, twoRec p m = twoClosed p m := by
     intro m
     rw [twoRec_eq_core]
@@ -669,17 +669,17 @@ private lemma shiftRegister_eq_core {Y : Type} {n : ℕ} (u : Fin n → Y) (y : 
     shiftRegister u y = Core.shiftRegister u y := rfl
 
 private lemma fsmRun_shiftRegister_aux {Y : Type} [Fintype Y] {n : ℕ} (u₀ : Fin n → Y) (w : ℕ → Y) :
-    ∀ (t : ℕ) (ht : t ≤ n),
+    ∀ (t : ℕ),
       fsmRun (S := Fintype.card Y ^ n)
         (fun s y => (Fintype.equivFinOfCardEq (α := Fin n → Y) (by simp))
           (shiftRegister ((Fintype.equivFinOfCardEq (α := Fin n → Y) (by simp)).symm s) y))
         ((Fintype.equivFinOfCardEq (α := Fin n → Y) (by simp)) u₀)
         (fun i : Fin t => w i.val) =
       (Fintype.equivFinOfCardEq (α := Fin n → Y) (by simp)) (Core.registerRun u₀ w t)
-  | 0, _ => rfl
-  | t + 1, _ht => by
+  | 0 => rfl
+  | t + 1 => by
       dsimp [fsmRun]
-      have ih := fsmRun_shiftRegister_aux u₀ w t (by omega)
+      have ih := fsmRun_shiftRegister_aux u₀ w t
       rw [ih, Equiv.symm_apply_apply, shiftRegister_eq_core]
       rfl
 
@@ -721,7 +721,7 @@ theorem growing_memory_simulation_rate_converse_and_capacity_recovery :
       have hy_eq : y = (fun j : Fin n => w' j.val) := by
         ext j
         simp [w', j.isLt]
-      have hrun := fsmRun_shiftRegister_aux (Y := Y) u₀ w' n le_rfl
+      have hrun := fsmRun_shiftRegister_aux (Y := Y) u₀ w' n
       rw [← hy_eq] at hrun
       have hfsm : (shiftRegisterFSM u₀ D_blk).output
           (fsmRun (shiftRegisterFSM u₀ D_blk).step (shiftRegisterFSM u₀ D_blk).initial y) = D_blk y := by

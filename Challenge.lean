@@ -90,7 +90,9 @@ def resetIter (k : ℕ) : ℕ → ℕ → ℕ
 
 def twoStateResonator (u₀ : Fin 2) : FSMDecoder Bool 2 2 where
   initial := u₀
-  step := fun u b => ⟨reflect 1 b u.val, by cases b <;> dsimp [reflect] <;> omega⟩
+  step := fun u b =>
+    ⟨reflect 1 b u.val,
+      Nat.lt_succ_of_le (Bool.rec ((Nat.sub_le 0 u.val).trans (Nat.zero_le 1)) (Nat.sub_le 1 u.val) b)⟩
   output := fun u => u
 
 def resonatorCode (m : ℕ) : Fin 2 → Fin (2 * m) → Bool :=
@@ -154,7 +156,7 @@ twoClosed p m`;
 alternating reflection word synchronizes every state `u ≤ k` to `0` (`resetIter k k u = 0`). -/
 theorem time_invariant_two_state_bsc_resonator_exact_error
     (p : ℝ) (hp : 0 < p) (hh : p < 1 / 2) (u₀ : Fin 2) :
-    let W := BSC p hp.le (by linarith)
+    let W := BSC p hp.le (le_trans hh.le (div_le_self zero_le_one one_le_two))
     (∀ (m : ℕ) (x : Fin (2 * m) → Bool), ∑ y : Fin (2 * m) → Bool, dmcWordProb W x y = 1) ∧
     (∀ m : ℕ,
       codeAvgError W (resonatorCode m) (twoStateResonator u₀) = twoRec p m ∧

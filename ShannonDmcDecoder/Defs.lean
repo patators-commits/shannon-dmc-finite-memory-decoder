@@ -49,14 +49,6 @@ noncomputable def codeAvgError {X Y : Type} [Fintype Y] (W : DMC X Y) {n S M : �
     (c : Fin M → Fin n → X) (D : FSMDecoder Y S M) : ℝ :=
   avgError (msgError W c D)
 
-noncomputable def blockMsgError {X Y : Type} [Fintype Y] (W : DMC X Y) {n M : ℕ}
-    (c : Fin M → Fin n → X) (D : (Fin n → Y) → Fin M) (i : Fin M) : ℝ :=
-  ∑ y : Fin n → Y, if D y ≠ i then dmcWordProb W (c i) y else 0
-
-noncomputable def blockAvgError {X Y : Type} [Fintype Y] (W : DMC X Y) {n M : ℕ}
-    (c : Fin M → Fin n → X) (D : (Fin n → Y) → Fin M) : ℝ :=
-  avgError (blockMsgError W c D)
-
 noncomputable def alpha (p : ℝ) : ℝ := (1 - p) / p
 
 noncomputable def resonance (S : ℕ) (a : ℝ) : ℝ :=
@@ -96,30 +88,5 @@ def Meet {U Y : Type} (g : U → Y → U) (n : ℕ) (x : U × U) : Prop :=
   ∃ v, Walk g n x.1 v ∧ Walk g n x.2 v
 
 noncomputable def errorFloor (S : ℕ) (p : ℝ) : ℝ := p ^ Nat.choose S 2 / 2
-
-def shiftRegister {Y : Type} {n : ℕ} (u : Fin n → Y) (y : Y) : Fin n → Y :=
-  fun i => if h : i.val + 1 < n then u ⟨i.val + 1, h⟩ else y
-
-noncomputable def shiftRegisterFSM {Y : Type} [Fintype Y] {n M : ℕ}
-    (u₀ : Fin n → Y) (D_blk : (Fin n → Y) → Fin M) : FSMDecoder Y (Fintype.card Y ^ n) M :=
-  let e : (Fin n → Y) ≃ Fin (Fintype.card Y ^ n) := Fintype.equivFinOfCardEq (by simp)
-  { initial := e u₀
-    step := fun s y => e (shiftRegister (e.symm s) y)
-    output := fun s => D_blk (e.symm s) }
-
-noncomputable def capacity (A : ℕ → Set ℝ) (S : ℕ) : ℝ := sSup (A S)
-
-structure CapacityInterface (A : ℕ → Set ℝ) (R : ℕ → ℝ) (K : ℕ) where
-  zero_rate : ∀ S, 0 ∈ A S
-  nested : ∀ S T, S ≤ T → A S ⊆ A T
-  block_bounded : BddAbove (Set.range R)
-  unrestricted : ∀ S r, r ∈ A S → ∃ n, r ≤ R n
-  simulation : ∀ n S, K ^ (n + 1) ≤ S → R n ≤ sSup (A S)
-
-structure SharpnessWitness (S k : ℕ) where
-  C : ℝ
-  C_nonneg : 0 ≤ C
-  err : ℝ → ℝ
-  small_noise : ∀ p : ℝ, 0 < p → p ≤ 1 / 2 → err p ≤ C * p ^ k
 
 end ShannonDmcDecoder

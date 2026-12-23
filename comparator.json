@@ -3,8 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "ShannonDmcDecoder.time_invariant_two_state_bsc_resonator_exact_error",
-    "ShannonDmcDecoder.finite_state_dmc_coalescence_error_floor_and_zero_rate",
-    "ShannonDmcDecoder.growing_memory_simulation_rate_converse_and_capacity_recovery"
+    "ShannonDmcDecoder.finite_state_dmc_coalescence_error_floor_and_zero_rate"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -1,0 +1,50 @@
+{
+  "title": "Operational Two-State BSC Reflection Resonator and Path-Confluence Error Floor for Finite-State Discrete Memoryless Channel Decoding",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of operational Discrete Memoryless Channel (DMC) decoding with deterministic time-invariant finite-state machines (FSMDecoder Y S M), adapting Section 4 (Theorems 3 and 4) of Voskresenskii (doi:10.5281/zenodo.25430047) toward the finite-state DMC decoding problem posed in Section VIII of Berg, Ordentlich, and Shayevitz (IEEE JSAIT, 2024): (1) Exact operational decoding error dynamics of the 2-state time-invariant reflection resonator on the Binary Symmetric Channel BSC(p) (0 &lt; p &lt; 1/2): for every initial state u_0 : Fin 2 and every pair count m : Nat, decoding the blocklength-2m anti-phase code resonatorCode m with twoStateResonator u_0 yields exact equiprobable average error codeAvgError W (resonatorCode m) (twoStateResonator u_0) = twoRec p m = twoClosed p m, strictly exceeding twoLimit p at every finite m, strictly improving below p = 1/(alpha p + 1) at every finite m &gt;= 2, and converging monotonically as m -&gt; infinity to twoLimit p = resonance 2 (alpha p) &lt; 1/(alpha p + 1) = p (beating the single-letter Hellman-Cover 2-state benchmark), accompanied by the closed-form scalar inequality resonance S (alpha p) &lt; 1/((alpha p)^(S - 1) + 1) for all S &gt;= 2 and the k-step deterministic reflection reset resetIter k k u = 0 for all u &lt;= k; and (2) Unordered-pair path-confluence diameter and all-blocklength error floor on p-positive DMCs: in any finite deterministic transition function g : U -&gt; Y -&gt; U, any state pair admitting equal-length path confluence (exists k, Meet g k x, meaning k-step paths from x.1 and x.2 to a common state v, possibly under distinct channel-output words) meets in at most C(|U|, 2) steps, and for every p-positive DMC W (Positive W p), every S-state time-invariant decoder D : FSMDecoder Y S M whose state pairs satisfy equal-length path confluence (forall u_1 u_2 : Fin S, exists k, Meet D.step k (u_1, u_2)), every blocklength n &gt; 0, and every open-loop M-message block code c : Fin M -&gt; Fin n -&gt; X, any code with M &gt;= 2 satisfies p^C(S, 2) / 2 &lt;= codeAvgError W c D, forcing M = 1 and rate M n = 0 whenever codeAvgError W c D &lt;= epsilon &lt; p^C(S, 2) / 2.</p><p>Machine-verified in Lean 4 + Mathlib with zero <code>sorry</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>; Concept DOI <a href=\"https://doi.org/10.5281/zenodo.25601138\">10.5281/zenodo.25601138</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "channel coding",
+    "discrete memoryless channel",
+    "finite-state decoder",
+    "Shannon capacity",
+    "cs.IT",
+    "math.PR",
+    "MSC 94A24",
+    "MSC 94A40",
+    "MSC 68Q45"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/shannon-dmc-finite-memory-decoder",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25430047",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000284&version=1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
